@@ -1,0 +1,146 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum UserRole {
+  APPLICANT
+  ATTORNEY
+  ADMIN
+}
+
+enum CaseStatus {
+  DRAFT
+  ACTIVE
+  FILED
+  APPROVED
+  DENIED
+}
+
+enum DocumentVerification {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  role          UserRole       @default(APPLICANT)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  profile       Profile?
+  cases         Case[]
+  auditLogs     AuditLog[]
+  subscriptions Subscription[]
+  notifications Notification[]
+  
+  // Attorney specific relations
+  clients       CaseAttorney[]
+}
+
+model Profile {
+  id                  String   @id @default(uuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  encryptedFirstName  String   // Encrypted at application-level (AES-256-GCM)
+  encryptedLastName   String   // Encrypted at application-level (AES-256-GCM)
+  encryptedPhone      String?  // Encrypted at application-level (AES-256-GCM)
+  currentStatus       String?
+  targetStatus        String?
+}
+
+model Case {
+  id            String          @id @default(uuid())
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  caseType      String          // "I-130", "I-485", "N-400"
+  status        CaseStatus      @default(DRAFT)
+  receiptNumber String?         @unique
+  filedDate     DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  
+  timeline      TimelineEvent[]
+  documents     Document[]
+  formData      FormData[]
+  attorneys     CaseAttorney[]
+}
+
+model CaseAttorney {
+  caseId     String
+  attorneyId String
+  case       Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  attorney   User     @relation(fields: [attorneyId], references: [id], onDelete: Cascade)
+  
+  @@id([caseId, attorneyId])
+}
+
+model TimelineEvent {
+  id            String    @id @default(uuid())
+  caseId        String
+  case          Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  title         String
+  description   String
+  estimatedDate DateTime?
+  actualDate    DateTime?
+  status        String    // "UPCOMING", "COMPLETED", "DELAYED"
+  createdAt     DateTime  @default(now())
+}
+
+model Document {
+  id             String               @id @default(uuid())
+  caseId         String
+  case           Case                 @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  s3Key          String               @unique
+  fileName       String
+  fileType       String
+  status         DocumentVerification @default(PENDING)
+  ocrData        Json?                // JSON structure of parsed fields
+  createdAt      DateTime             @default(now())
+}
+
+model FormData {
+  id          String   @id @default(uuid())
+  caseId      String
+  case        Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  formName    String   // "I-485-Section-1"
+  data        Json     // Serialized key-value inputs
+  updatedAt   DateTime @updatedAt
+}
+
+model Subscription {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustId String
+  stripeSubId  String   @unique
+  tier         String   // "BASIC", "PRO", "ATTORNEY_TIER"
+  active       Boolean  @default(true)
+  expiresAt    DateTime
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  channel   String   // "IN_APP", "EMAIL", "SMS"
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action    String   // "DOCUMENT_VIEW", "PROFILE_EDIT"
+  ipAddress String
+  timestamp DateTime @default(now())
+  signature String   // Cryptographic signature hash
+}

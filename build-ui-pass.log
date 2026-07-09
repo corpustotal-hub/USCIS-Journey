@@ -1,0 +1,32 @@
+
+> uscis-journey@1.0.0 build
+> turbo run build
+
+• Packages in scope: @uscis-journey/config, @uscis-journey/db, @uscis-journey/types, @uscis-journey/ui, @uscis-journey/utils, core-api, mobile-app, web-portal
+• Running build in 8 packages
+• Remote caching disabled
+@uscis-journey/db:build: cache hit, replaying logs 163f9e7daa7e0702
+@uscis-journey/db:build: [?9001h[?1004h[?25l[2J[m[2;1H> @uscis-journey/db@1.0.0 build C:\Users\usaab\uscis-journey-work\USCIS-Journey\shared\db
+@uscis-journey/db:build: > tsc[6;1H]0;C:\WINDOWS\system32\cmd.exe[?25h[?9001l[?1004l
+@uscis-journey/utils:build: cache hit, replaying logs e0cd25dc8bdf8d7a
+@uscis-journey/utils:build: [?9001h[?1004h[?25l[2J[m[2;1H> @uscis-journey/utils@1.0.0 build C:\Users\usaab\uscis-journey-work\USCIS-Journey\shared\utils
+@uscis-journey/utils:build: > tsc[6;1H]0;C:\WINDOWS\system32\cmd.exe[?25h[?9001l[?1004l
+@uscis-journey/types:build: cache hit, replaying logs 271b25a45b4a9d2e
+@uscis-journey/types:build: [?9001h[?1004h[?25l[2J[m[2;1H> @uscis-journey/types@1.0.0 build C:\Users\usaab\uscis-journey-work\USCIS-Journey\shared\types
+@uscis-journey/types:build: > tsc[6;1H]0;C:\WINDOWS\system32\cmd.exe[?25h[?9001l[?1004l
+core-api:build: cache miss, executing 32473035cdbdd6f1
+@uscis-journey/ui:build: cache hit, replaying logs 50ae823b223a8f8d
+@uscis-journey/ui:build: [?9001h[?1004h[?25l[2J[m[2;1H> @uscis-journey/ui@1.0.0 build C:\Users\usaab\uscis-journey-work\USCIS-Journey\shared\ui
+@uscis-journey/ui:build: > tsc[6;1H]0;C:\WINDOWS\system32\cmd.exe[?25h[?9001l[?1004l
+web-portal:build: cache miss, executing d2fd3ca72b284630
+core-api:build: 
+core-api:build: > core-api@1.0.0 build C:\Users\usaab\uscis-journey-work\USCIS-Journey\backend
+core-api:build: > nest build
+core-api:build: 
+web-portal:build: 
+web-portal:build: > web-portal@1.0.0 build C:\Users\usaab\uscis-journey-work\USCIS-Journey\frontend
+web-portal:build: > next build
+web-portal:build: 
+web-portal:build:   ▲ Next.js 14.2.35
+web-portal:build: 
+web-portal:build:    Creating an optimized production build ...

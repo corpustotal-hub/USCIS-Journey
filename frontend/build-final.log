@@ -1,0 +1,69 @@
+
+> web-portal@1.0.0 build
+> next build
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/35) ...
+   Generating static pages (8/35) 
+   Generating static pages (17/35) 
+   Generating static pages (26/35) 
+ ✓ Generating static pages (35/35)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    195 B           112 kB
+├ ○ /_not-found                          872 B          88.1 kB
+├ ○ /about                               1.38 kB        93.3 kB
+├ ○ /admin                               177 B           104 kB
+├ ƒ /api/auth/login                      0 B                0 B
+├ ƒ /api/auth/logout                     0 B                0 B
+├ ƒ /api/auth/session                    0 B                0 B
+├ ƒ /api/auth/signup                     0 B                0 B
+├ ○ /assistant                           229 B           112 kB
+├ ○ /cases                               229 B           112 kB
+├ ○ /contact                             1.83 kB        93.8 kB
+├ ○ /country-guide                       229 B           112 kB
+├ ○ /dashboard                           195 B           112 kB
+├ ○ /documents                           229 B           112 kB
+├ ○ /features                            2.51 kB        94.5 kB
+├ ○ /forgot-password                     1.47 kB        97.5 kB
+├ ○ /forms                               229 B           112 kB
+├ ○ /help-center                         229 B           112 kB
+├ ○ /interview-coach                     229 B           112 kB
+├ ○ /law-firm-network                    229 B           112 kB
+├ ○ /login                               1.94 kB        97.9 kB
+├ ○ /notifications                       229 B           112 kB
+├ ○ /office-locator                      229 B           112 kB
+├ ○ /premium                             229 B           112 kB
+├ ○ /pricing                             1.74 kB        93.7 kB
+├ ○ /reset-password                      1.57 kB        97.6 kB
+├ ○ /resources                           1.48 kB        93.4 kB
+├ ○ /roadmap                             229 B           112 kB
+├ ○ /settings                            229 B           112 kB
+├ ○ /signup                              1.87 kB        97.9 kB
+├ ○ /timeline                            229 B           112 kB
+├ ○ /uscis-forms                         229 B           112 kB
+└ ○ /visa-guide                          229 B           112 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/651-ec421030418601f9.js       31.7 kB
+  ├ chunks/90f62467-0f4092f139d43e0f.js  53.6 kB
+  └ other shared chunks (total)          1.9 kB
+
+
+ƒ Middleware                             26.8 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

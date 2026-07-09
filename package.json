@@ -1,0 +1,18 @@
+{
+  "name": "uscis-journey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise-grade SaaS for navigating USCIS immigration journeys",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "prettier": "^3.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}
